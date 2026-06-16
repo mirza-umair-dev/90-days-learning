@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+
+  </head>
+  <body>
+    
+      <h1>Expense Tracker</h1>
+
+      <form onsubmit="addExpense(event)">
+        <input type="text" placeholder="Enter Product" id="desc" />
+        <input type="number" placeholder="Price" id="price" />
+        <input type="submit" value="Submit" />
+      </form>
+      <div class="total">
+        <h4 id="totalExpense">Total Expenses:</h4>
+      </div>
+      <div>
+        <ul id="ul"></ul>
+      </div>
+
+
+    <script>
+      const savedData = localStorage.getItem("expenses");
+      let expenses = savedData
+        ? JSON.parse(savedData)
+        : [
+            { id: 1, product: "Stationary", amount: 200 },
+            { id: 2, product: "Fruit", amount: 500 },
+          ];
+
+      //Handle Form
+
+      const addExpense = (e) => {
+        e.preventDefault();
+        const desc = document.getElementById("desc").value;
+        const price = document.getElementById("price").value;
+        console.log("Added");
+        expenses.push({ id: Date.now(), product: desc, amount: price });
+        saveData();
+        showExpenses();
+      };
+      const totalExpense = document.getElementById("totalExpense");
+      const list = document.getElementById("list");
+      const ul = document.getElementById("ul");
+      const showExpenses = () => {
+        let total = 0;
+        ul.innerHTML = "";
+        expenses.forEach((element, index) => {
+          li = document.createElement("li");
+          const deleteBtn = document.createElement("button");
+          deleteBtn.innerText = "Delete";
+          deleteBtn.style.marginLeft = "10px";
+
+          li.innerHTML = element.product + "-" + element.amount;
+
+          deleteBtn.onclick = () => {
+            deleteExpense(element.id);
+          };
+          li.appendChild(deleteBtn);
+          ul.appendChild(li);
+          total += Number(element.amount);
+        });
+
+        totalExpense.innerHTML = `Total expenses : ${total}`;
+        const desc = (document.getElementById("desc").value = "");
+        const price = (document.getElementById("price").value = "");
+      };
+
+      const saveData = () => {
+        localStorage.setItem("expenses", JSON.stringify(expenses));
+      };
+      const deleteExpense = (id) => {
+        expenses = expenses.filter((item) => item.id !== id);
+        saveData();
+        showExpenses();
+      };
+      showExpenses();
+    </script>
+  </body>
+</html>
