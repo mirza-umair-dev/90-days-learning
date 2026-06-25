@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 3</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    
+
+    <form onsubmit="addTask(event)">
+        <h1>Task Manager</h1>
+        <input type="text" placeholder="Enter Task" id="input">
+        <input type="submit" value="Add">
+    </form>
+
+    <section id="section">
+        <h2>Tasks</h2>
+        <ul id="list">
+            <li>Task 1</li>
+            <li>Task 2</li>
+        </ul>
+    </section>
+
+    <section class="sec2">
+      <h2>Stats</h2>
+      <span id="total">Total Tasks:</span>
+      <span id="completed">Completed Tasks:</span>
+      <span id="pending">Pending Tasks:</span>
+
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+*{
+    
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    min-height: 100vh;
+    width: 100vw;
+}
+
+
+.deleteBtn{
+    margin-left: 10px;
+}
+.editBtn{
+    margin-left: 10px;
+}
+
+
+li{
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+
+}
+
+.sec2{
+    display: flex;
+    justify-content: space-between;
+    
+    flex-direction: column;
+}
